@@ -14,6 +14,7 @@ export interface Facility {
   readonly showPrompt?:boolean;
   readonly action?:string;
   readonly mobileAction?:string;
+  readonly promptText?:string;
   readonly cameraDistance?:number;
   /** Leave this facility's state untouched when crossing a portal. */
   readonly persistAcrossTravel?:boolean;
@@ -92,7 +93,7 @@ export class Facilities {
     const candidate=this.candidate;this.prompt.hidden=!candidate||candidate.showPrompt===false;
     if(!candidate)return;
     const action=candidate.action??(candidate.active?`Get Off ${candidate.label}`:`Play ${candidate.label}`);
-    const hint=`Press E to ${action}`;
+    const hint=candidate.promptText??`Press E to ${action}`;
     if(this.hint.textContent!==hint)this.hint.textContent=hint;
     const mobileAction=candidate.mobileAction??action;
     if(this.button.textContent!==mobileAction)this.button.textContent=mobileAction;
@@ -101,3 +102,4 @@ export class Facilities {
   resetForTravel() {for(const item of this.items)if(!item.persistAcrossTravel)item.reset();this.prompt.hidden=true;}
   dispose() {this.abort.abort();this.prompt.remove();for(const item of this.items)item.dispose();}
 }
+

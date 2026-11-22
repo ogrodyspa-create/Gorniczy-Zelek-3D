@@ -1,0 +1,31 @@
+.career-card{box-sizing:border-box;width:min(580px,calc(100vw - 40px));max-height:calc(100dvh - 48px);overflow:auto;padding:46px;border:1px solid #ad754b;border-radius:18px;background:radial-gradient(ellipse at 85% 0%,#34424a 0%,#192329 45%,#10181d 100%);color:#f3eee6;box-shadow:0 0 0 5px #bd825318,0 28px 90px #0009;font-family:Arial,sans-serif;text-align:left}
+.career-card::backdrop{background:#081117ba;backdrop-filter:blur(5px)}
+.career-close{position:absolute;right:18px;top:14px;border:1px solid #936b4d;background:#172128;color:#f7e4ca;border-radius:50%;width:36px;height:36px;font:26px Arial;cursor:pointer}
+.career-card :focus-visible{outline:3px solid #f2bc7e;outline-offset:5px}
+.career-eyebrow{font-size:10px;letter-spacing:2px;color:#d4a879;margin:0 35px 30px 0}
+.career-icon{width:70px;height:70px;padding:13px;box-sizing:border-box;border:1px solid #ba815c;border-radius:16px;color:#edbc85;background:#cc884514;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.career-card h2{font:600 clamp(22px,3vw,32px)/1.16 Arial,sans-serif;letter-spacing:.2px;margin:23px 0 18px;color:#fff2df}
+#career-description{font:18px/1.6 Arial,sans-serif;color:#dce2e4;margin:0}
+.career-note{font-size:13px;color:#b69778;margin:25px 0 30px}
+.career-card footer{border-top:1px solid #ac7a4e55;padding-top:17px;font-size:11px;line-height:1.6;color:#a7b4ba}
+.career-media{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin:24px 0}
+.career-media a{color:#151c21;background:#d8a06c;border-radius:8px;padding:14px 18px;font-weight:600;text-decoration:none}
+.career-media figure{margin:0;text-align:center}.career-media canvas{width:208px;height:208px;max-width:100%;image-rendering:pixelated;border-radius:5px}.career-media figcaption{margin-top:8px;font-size:12px;color:#c8d2d6}
+@media(max-width:520px){.career-card{padding:32px 25px}.career-media{justify-content:center}}
+.career-school{margin:14px 0 0;color:#d4a879;font-size:12px;letter-spacing:.6px}
+.career-card h2{margin-top:10px;font-size:clamp(22px,3vw,30px)}
+.career-card{width:min(640px,calc(100vw - 40px));padding:32px 38px}
+.career-eyebrow{margin-bottom:18px}.career-icon{width:52px;height:52px;padding:8px}
+#career-description{font-size:16px;line-height:1.5}
+.career-learning{margin:20px 0;padding:15px 18px;border-left:2px solid #b87c50;background:#ffffff05;border-radius:0 8px 8px 0}
+.career-learning h3{font-size:12px;color:#edbc85;margin:0 0 7px}
+.career-learning p{font-size:14px;line-height:1.5;color:#ccd5d9;margin:0}
+.career-actions{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 12px}
+.career-actions a,.career-qr-toggle{border:1px solid #8e725c;background:#202d34;color:#e7e8e5;border-radius:8px;padding:12px 15px;font:600 13px/1.4 Arial,sans-serif;text-decoration:none;cursor:pointer}
+.career-actions .career-film{background:#d8a06c;border-color:#edbc85;color:#151c21}
+.career-actions a:hover,.career-qr-toggle:hover{filter:brightness(1.15)}
+.career-qr-toggle{font-size:11px;letter-spacing:1px;margin-bottom:20px}
+.career-qr{margin:0 0 24px;text-align:center}.career-qr[hidden]{display:none}
+.career-qr canvas{width:240px;height:240px;max-width:100%;image-rendering:pixelated;background:white}
+.career-qr figcaption{margin-top:9px;font-size:12px;color:#dce2e4}
+@media(max-width:520px){.career-card{padding:30px 22px}.career-actions{flex-direction:column}.career-actions a{display:block}}

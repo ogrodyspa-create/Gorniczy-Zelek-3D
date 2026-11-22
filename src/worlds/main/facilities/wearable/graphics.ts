@@ -18,7 +18,7 @@ export class WearableTable {
     this.group.name='head-wearable-table';this.group.position.set(WEARABLE_TABLE.x,0,WEARABLE_TABLE.z);
     const steel=new T.MeshStandardNodeMaterial({color:'#263b39',metalness:.78,roughness:.34});
     const copper=new T.MeshStandardNodeMaterial({color:'#a6653c',metalness:.8,roughness:.3});
-    const top=new T.MeshStandardNodeMaterial({color:'#574538',metalness:.12,roughness:.53});
+    const top=new T.MeshStandardNodeMaterial({color:'#344148',metalness:.72,roughness:.32});
     const box=(w:number,h:number,d:number,x:number,y:number,z:number,m:T.Material,collide=true)=>{
       const o=new T.Mesh(new RoundedBoxGeometry(w,h,d,2,.0012),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;this.group.add(o);
       if(collide)this.collisionBoxes.push({center:new T.Vector3(x+WEARABLE_TABLE.x,y,z+WEARABLE_TABLE.z),halfSize:new T.Vector3(w/2,h/2,d/2),xAxis:new T.Vector3(1,0,0),yAxis:new T.Vector3(0,1,0),zAxis:new T.Vector3(0,0,1)});
@@ -43,3 +43,4 @@ export class WearableTable {
   reset(){for(const item of this.items)this.setOnTable(item.index);}
   dispose(){const mats=new Set<T.Material>(),seen=new Set<T.Object3D>();for(const root of [this.group,...this.items.map(i=>i.root)])root.traverse(o=>{if(seen.has(o))return;seen.add(o);if(o instanceof T.Mesh){o.geometry.dispose();(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>mats.add(m));}});mats.forEach(m=>m.dispose());this.items.forEach(i=>i.root.removeFromParent());this.group.removeFromParent();}
 }
+

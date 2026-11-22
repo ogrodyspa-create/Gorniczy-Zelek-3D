@@ -1,0 +1,13 @@
+Model 3D «dron» — horizon man | CC BY 4.0
+Source: https://sketchfab.com/3d-models/dron-d2d0be8972a1445da054363e0dd8f58d
+License: https://creativecommons.org/licenses/by/4.0/
+
+Working adaptation: approximate specular/glossiness to metallic/roughness PBR
+conversion, identical materials deduplicated, unused animation data removed.
+Geometry, skeleton and hover keyframes retained. Runtime scales the model and
+omits global hover translation/rotation in favour of an exhibition flight path.
+No endorsement by the author is implied. This model retains CC BY 4.0;
+the application's GPL license does not replace the model's license.
+
+Original SHA256:
+A472A7C1A88E71FC67C52533FB7DC47776921EB32927E2E7F1AF7DE48CBB50FC

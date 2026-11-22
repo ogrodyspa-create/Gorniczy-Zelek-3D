@@ -1,0 +1,23 @@
+/* Lightweight entry UI: no dependency on the dynamically imported 3D engine. */
+#loading{z-index:10000;background:radial-gradient(ellipse at 50% 41%,#fffdf8 0%,#f5efe5 62%,#e9dfd0 100%);overflow:auto;padding:36px 20px;box-sizing:border-box}
+.loading-card{width:min(820px,100%);position:relative}
+.loading-school{font:600 11px/1.6 Arial,sans-serif;letter-spacing:.27em;color:#77685a;margin:0 0 22px}
+.loading-emblem{width:190px;height:160px;margin:0 auto 24px;position:relative;animation:emblem-heart 3.2s ease-in-out infinite;filter:drop-shadow(0 4px 14px #ad643323)}
+.loading-emblem img{position:absolute;width:190px;height:auto;left:0;top:-34px}
+#loading h2{font:600 clamp(38px,5.6vw,72px)/1.07 Georgia,'Times New Roman',serif;letter-spacing:-.035em;margin:0 auto 22px;color:#a65a35;background:linear-gradient(112deg,#71351f 8%,#b86c43 25%,#e3ad80 38%,#93502e 49%,#c27b50 64%,#f3d6b6 70%,#9b4e2b 82%);background-size:180% 100%;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:title-enter 1.2s ease-out both,copper-light 12s ease-in-out 1.2s infinite}
+.loading-invitation{font:400 clamp(14px,1.6vw,17px)/1.6 Arial,sans-serif;letter-spacing:.035em;color:#796d61;margin:0 0 42px}
+.loading-line{width:min(260px,70%);height:2px;overflow:hidden;margin:0 auto 17px;background:#b47e4c26;border-radius:2px}
+.loading-line::after{content:'';display:block;width:45%;height:100%;background:linear-gradient(90deg,transparent,#b77548,#e6b78a,transparent);animation:loading-glide 2.8s ease-in-out infinite}
+#load-message{font:500 10px/1.6 Arial,sans-serif;letter-spacing:.16em;color:#8b7766;margin:0}
+#loading.failed h2{font-size:clamp(28px,4vw,44px);animation:none;-webkit-text-fill-color:#754633;background:none}
+#loading.failed .loading-line,#loading.failed .loading-invitation{display:none}
+#loading.failed .loading-emblem{animation:none}
+#loading.hidden *{animation-play-state:paused}
+#retry{margin-top:20px;background:#9b5c38}
+@keyframes emblem-heart{0%,45%,100%{transform:scale(1)}12%{transform:scale(1.035)}24%{transform:scale(1)}32%{transform:scale(1.018)}}
+@keyframes title-enter{from{opacity:0}to{opacity:1}}
+@keyframes copper-light{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes loading-glide{from{transform:translateX(-110%)}to{transform:translateX(330%)}}
+@media(max-height:650px){#loading{padding:22px 18px}.loading-school{margin-bottom:10px}.loading-emblem{width:143px;height:120px;margin-bottom:14px}.loading-emblem img{width:143px;top:-26px}#loading h2{font-size:clamp(32px,5vw,54px);margin-bottom:14px}.loading-invitation{margin-bottom:24px}}
+@media(prefers-reduced-motion:reduce){#loading,#loading *{animation:none!important;transition:none!important}.loading-line::after{width:100%;transform:none}}
+

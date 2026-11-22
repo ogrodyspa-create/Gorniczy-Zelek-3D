@@ -1,4 +1,5 @@
 import * as T from 'three/webgpu';
+import {makeOreSpecimen,mineralShelfLabel} from './minerals.ts';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import type { SoftBody } from '../../../physics/soft-body.js';
 import { FacilityCollision, type CollisionBox } from '../../../facilities/collision.ts';
@@ -37,7 +38,7 @@ export class MiningWorkshop implements Facility {
     const bricks=new T.InstancedMesh(new T.BoxGeometry(.045,.018,.008),finish('#8d4e36',.04,.86),20*15),dummy=new T.Object3D();
     for(let row=0;row<15;row++)for(let col=0;col<20;col++){const i=row*20+col;dummy.position.set(-.464+col*.047+(row%2)*.0235,.011+row*.020,-.350);dummy.updateMatrix();bricks.setMatrixAt(i,dummy.matrix);bricks.setColorAt(i,new T.Color().setHSL(.045+(i%7)*.003,.32,.25+(i%11)*.012));}this.group.add(bricks);
     // Side walls form a cutaway room rather than an infinite tabletop.
-    for(const x of [-.47,.47]){box(.012,.21,.88,x,.105,.075,steel,true);for(let z=-.35;z<.5;z+=.055)box(.004,.19,.003,x+(x<0?.008:-.008),.095,z,copper);}
+    for(const x of [-.47,.47]){box(.012,.252,.88,x,.126,.075,steel,true);for(let z=-.35;z<.5;z+=.055)box(.004,.232,.003,x+(x<0?.008:-.008),.116,z,copper);box(.023,.012,.89,x,.246,.075,black);box(.0015,.002,.868,x+(x<0?.012:-.012),.238,.075,copper);}
     box(.94,.015,.014,0,.0075,.51,steel,true);
     for(const x of [-.45,-.225,0,.225,.45]){box(.012,.31,.018,x,.155,-.335,steel);box(.025,.008,.025,x,.004,-.33,copper);}
     box(.94,.018,.024,0,.295,-.33,steel);
@@ -51,16 +52,19 @@ export class MiningWorkshop implements Facility {
     }
     // Mineral cabinets with metal mullions, glass side panels and lit shelves.
     for(const x of [-.32,.32]){
-      box(.16,.018,.065,x,.012,-.29,black,true);box(.16,.11,.009,x,.075,-.323,steel,true);
+      box(.16,.018,.065,x,.012,-.29,black,true);box(.16,.11,.009,x,.075,-.323,black,true);
       for(const dx of [-.077,.077])box(.004,.125,.065,x+dx,.075,-.29,copper);
       box(.16,.005,.065,x,.137,-.29,steel);box(.145,.002,.05,x,.132,-.285,glow);
-      const glass=new T.MeshPhysicalNodeMaterial({color:'#b4e0d8',transparent:true,opacity:.13,roughness:.08,metalness:.1,depthWrite:false});
+      const glass=new T.MeshBasicNodeMaterial({color:'#d9e6e8',transparent:true,opacity:.025,depthWrite:false});
+      const front=new T.Mesh(new T.PlaneGeometry(.15,.109),glass);front.position.set(x,.078,-.255);this.group.add(front);
       for(const dx of [-.078,.078])box(.001,.11,.06,x+dx,.075,-.29,glass);
       for(let row=0;row<2;row++){
         const y=.035+row*.047;box(.151,.003,.06,x,y,-.29,steel);
-        for(let i=0;i<3;i++){const geometry=new T.IcosahedronGeometry(.013,1).toNonIndexed();const positions=geometry.attributes.position;for(let v=0;v<positions.count;v++){const px=positions.getX(v),py=positions.getY(v),pz=positions.getZ(v),r=1+.22*Math.sin(px*823+py*541+pz*1239);positions.setXYZ(v,px*r,py*r,pz*r);}geometry.computeVertexNormals();const mineral=finish(['#b87645','#398b72','#c1c4b5'][i],.42,.55);mineral.flatShading=true;const rock=add(geometry,mineral,x+(i-1)*.045,y+.014,-.28);rock.scale.set(1,.75+(i%2)*.4,.8);rock.rotation.set(i*.7,.3,i*.4);}
+        for(let i=0;i<3;i++){box(.034,.002,.027,x+(i-1)*.045,y+.002,-.28,black);box(.034,.0005,.001,x+(i-1)*.045,y+.002,-.266,copper);const specimen=makeOreSpecimen(i,row+(x>0?2:0));specimen.position.set(x+(i-1)*.045,y+.004,-.28);this.group.add(specimen);}
+        const names=mineralShelfLabel();names.position.set(x,y-.004,-.257);this.group.add(names);
+        box(.139,.0008,.002,x,y+.029,-.316,glow);
       }
-      const light=new T.PointLight('#c9eeeb',.004,.24,2);light.position.set(x,.12,-.26);this.group.add(light);
+      const light=new T.PointLight('#ffe8c7',.008,.24,2);light.position.set(x,.115,-.246);this.group.add(light);
     }
     // Industrial walking strips flank the original physically shaded wooden floor.
     for(const x of [-.405,.405]){
@@ -112,3 +116,6 @@ export class MiningWorkshop implements Facility {
   reset(){this.remaining=0;this.particles.fill(0);this.emit=0;}
   dispose(){this.collision.dispose();this.group.traverse(o=>{if(o instanceof T.Mesh||o instanceof T.LineSegments){o.geometry.dispose();for(const m of Array.isArray(o.material)?o.material:[o.material]){this.materials.add(m);const map=(m as T.MeshStandardNodeMaterial).map;map?.dispose();}}});this.materials.forEach(m=>m.dispose());this.group.removeFromParent();}
 }
+
+
+

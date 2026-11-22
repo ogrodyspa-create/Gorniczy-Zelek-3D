@@ -1,4 +1,5 @@
 import './style.css';
+import './loading.css';
 import { flavorPickerMarkup } from './app/flavor-picker.ts';
 
 document.querySelector<HTMLDivElement>('#app')!.innerHTML=`
@@ -30,7 +31,14 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML=`
     <button class="jump" data-control="Space" aria-label="Jump"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 21V6m-6 6 6-6 6 6M6 24h16"/></svg><span>skok</span></button>
   </div>
   <a class="credits" href="https://github.com/ogrodyspa-create/Gorniczy-Zelek-3D/tree/v1.0.0-bez-drona" target="_blank" rel="noopener">Kod V2 · Jelly Baby / Scott Sun · GPL-3.0</a>
-  <section id="loading" role="status" aria-live="polite"><div class="loading-card"><div class="jelly-mark"></div><h2>Miedziane serce Górniczej.</h2><p id="load-message">Przygotowanie pracowni</p><pre id="fatal" hidden></pre><button id="retry" hidden>Spróbuj ponownie</button></div></section>
+  <section id="loading" role="status" aria-live="polite"><div class="loading-card">
+<p class="loading-school">ZESPÓŁ SZKÓŁ NR 1 W LUBINIE</p>
+<div class="loading-emblem"><img src="${import.meta.env.BASE_URL}school-emblem.png" alt="Logo Zespołu Szkół nr 1 w Lubinie" fetchpriority="high" /></div>
+<h2>Miedziane serce<br>Górniczej</h2>
+<p class="loading-invitation">Odkryj świat Górniczego Żelka</p>
+<div class="loading-line" aria-hidden="true"></div>
+<p id="load-message">Ładowanie świata 3D…</p>
+<pre id="fatal" hidden></pre><button id="retry" hidden>Spróbuj ponownie</button></div></section>
 `;
 
 let stage='Loading the game',failed=false,game:{stop:()=>void}|undefined;
@@ -53,7 +61,7 @@ document.querySelector('#retry')!.addEventListener('click',()=>location.reload()
 // One observed chain covers imports, initialization, compilation, warmup and first render.
 void import('./app/runtime.ts').then(({startGame})=>startGame(message=>{
   if(failed)throw new Error('Startup aborted after a GPU failure');
-  stage=message;document.querySelector('#load-message')!.textContent=message;
+  stage=message; // Keep detailed boot stages in failure diagnostics.
 },fail)).then(started=>{
   game=started;
   if(failed){game.stop();return;}
