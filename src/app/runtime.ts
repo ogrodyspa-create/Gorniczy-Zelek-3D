@@ -107,16 +107,16 @@ export async function startGame(stage:(s:string)=>void,fail:(e:unknown)=>void) {
   const reset=()=>{if(worlds.loading)return;drone.reset();sound.stopFacilities();worlds.reset();input.teleport();rig.yaw=worlds.arrivalYaw;baby.resetFace();physicsClock.reset();};
   const input=new Input(camera,renderer.domElement,body,baby.mesh,rig,sound);
   const careerPilot=new CareerPilot(decor.group,body,camera,renderer.domElement,facilities,baby.mesh,()=>worlds.home.visible&&!worlds.loading&&!worlds.menu.opened);facilities.add(careerPilot);
-  careerPilot.card.onChange=opened=>{input.clear();input.controls.enabled=!opened;physicsClock.reset();};
-  input.bodyControlled=()=>careerPilot.card.opened||worlds.loading||worlds.menu.opened||!!worlds.facilities.active;
-  input.menuOpen=()=>worlds.menu.opened||careerPilot.card.opened;
+  careerPilot.onChange=opened=>{input.clear();input.controls.enabled=!opened;physicsClock.reset();};
+  input.bodyControlled=()=>careerPilot.opened||worlds.loading||worlds.menu.opened||!!worlds.facilities.active;
+  input.menuOpen=()=>worlds.menu.opened||careerPilot.opened;
   input.soccerOnField=()=>worlds.inSoccer&&(worlds.soccer?.physics.onField??false);
   input.soccerCameraObstacles=()=>worlds.inSoccer&&(worlds.soccer?.physics.onField??false)?worlds.soccer?.stadium.cameraObstacles??[]:[];
   input.facilityCameraDistance=()=>worlds.facilities.active?.cameraDistance;
   input.vehicleInput=(throttle,turn)=>{const p=worlds.tricycle?.physics;if(p&&worlds.inToys){p.throttle=p.riding?throttle:0;p.turn=p.riding?turn:0;}};
   input.ridingVehicle=()=>worlds.inToys&&(worlds.tricycle?.physics.riding??false);
   input.vehicleHeading=()=>worlds.tricycle?.physics.yaw;
-  facilities.onInteract=()=>{input.clear();input.controls.enabled=!careerPilot.card.opened;rig.reset();void sound.unlock().catch(()=>{});};
+  facilities.onInteract=()=>{input.clear();input.controls.enabled=!careerPilot.opened;rig.reset();void sound.unlock().catch(()=>{});};
   worlds.toyFacilities.onInteract=facilities.onInteract;
   worlds.soccerFacilities.onInteract=facilities.onInteract;
   worlds.onMenuClose=()=>input.clear();
@@ -190,7 +190,7 @@ export async function startGame(stage:(s:string)=>void,fail:(e:unknown)=>void) {
       const dt=Math.min(.05,Math.max(0,(time-lastTime)/1000));lastTime=time;
       if(document.hidden){physicsClock.reset();return;}
       if(lightingMode.switching){physicsClock.reset();return;}
-      if(worlds.loading||worlds.menu.opened||careerPilot.card.opened){physicsClock.reset();return;}
+      if(worlds.loading||worlds.menu.opened||careerPilot.opened){physicsClock.reset();return;}
       if(exterior?.presenting){input.clear();physicsClock.reset();return;}
       const steps=physicsClock.advance(dt,()=>{
         if(worlds.loading)return;

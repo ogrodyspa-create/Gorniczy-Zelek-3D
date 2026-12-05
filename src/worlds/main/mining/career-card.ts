@@ -7,6 +7,7 @@ export class CareerCard{
  readonly dialog=document.createElement('dialog');
  private readonly abort=new AbortController();private previous:HTMLElement|null=null;
  onChange:(opened:boolean)=>void=()=>{};
+ decorate:((career:Career,container:HTMLElement)=>void)|undefined;
  constructor(){
   this.dialog.className='career-card';this.dialog.setAttribute('aria-labelledby','career-title');this.dialog.setAttribute('aria-describedby','career-description');document.body.append(this.dialog);
   this.dialog.addEventListener('cancel',e=>{e.preventDefault();this.close();},{signal:this.abort.signal});
@@ -40,6 +41,7 @@ export class CareerCard{
     figure.hidden=!figure.hidden;toggle.setAttribute('aria-expanded',String(!figure.hidden));toggle.textContent=figure.hidden?'POKAŻ KOD QR':'UKRYJ KOD QR';
    });this.dialog.append(toggle,figure);
   }
+  this.decorate?.(c,this.dialog);
   const foot=document.createElement('footer');foot.textContent='Poznaj możliwości. Aktualną ofertę, warunki przyjęcia i organizację praktyk potwierdź w szkole.';this.dialog.append(foot);
   this.onChange(true);this.dialog.showModal();this.dialog.scrollTop=0;close.focus();
  }
